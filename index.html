@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование антибиотикорезистентности микробиоты кожи</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 Тестирование антибиотикорезистентности микробиоты кожи</h1>
+            <p class="subtitle">Введите данные для оценки риска</p>
+        </header>
+
+        <main>
+            <form id="riskForm" class="form-container">
+                <div class="form-group">
+                    <label for="personNumber">ИИН (Индивидуальный идентификационный номер)</label>
+                    <input type="text" id="personNumber" name="personNumber" placeholder="Введите ваш ИИН" required 
+                           pattern="[0-9]{12}" maxlength="12">
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Выберите страну поездки</label>
+                    <select id="country" name="country" required>
+                        <option value="">-- Выберите страну --</option>
+                        <option value="india">Индия</option>
+                        <option value="china">Китай</option>
+                        <option value="russia">Россия</option>
+                        <option value="usa">США</option>
+                        <option value="brazil">Бразилия</option>
+                        <option value="south-africa">ЮАР</option>
+                        <option value="greece">Греция</option>
+                        <option value="italy">Италия</option>
+                        <option value="spain">Испания</option>
+                        <option value="ukraine">Украина</option>
+                        <option value="kazakhstan">Казахстан</option>
+                        <option value="germany">Германия</option>
+                        <option value="france">Франция</option>
+                        <option value="japan">Япония</option>
+                        <option value="australia">Австралия</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Проверить риск</button>
+            </form>
+
+            <div id="riskResult" class="risk-result hidden">
+                <div class="risk-indicator">
+                    <div id="riskTriangle" class="triangle"></div>
+                    <h2 id="riskLevel"></h2>
+                    <p id="riskDescription"></p>
+                </div>
+
+                <div id="bacteriaInfo" class="bacteria-container"></div>
+
+                <div id="microbiotaInfo" class="microbiota-info">
+                    <h3>🧬 Микробиота кожи</h3>
+                    <p class="microbiota-intro">Микробиота кожи — это совокупность микроорганизмов, которые постоянно или временно обитают на коже человека. Они усиливают защитные функции кожи и препятствуют размножению патогенов.</p>
+                    
+                    <div class="microbiota-sections">
+                        <div class="microbiota-section">
+                            <h4>🔬 Основные микроорганизмы, встречающиеся в микробиоте кожи</h4>
+                            
+                            <div class="microbiota-category">
+                                <h5>Бактерии (наиболее распространённые)</h5>
+                                
+                                <div class="microbiota-subcategory">
+                                    <strong>Грамположительные кокки:</strong>
+                                    <ul>
+                                        <li><strong>Staphylococcus epidermidis</strong> — основная резидентная флора, выполняет защитную функцию</li>
+                                        <li><strong>Staphylococcus aureus</strong> — условно-патогенный</li>
+                                        <li><strong>Micrococcus spp.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="microbiota-subcategory">
+                                    <strong>Грамположительные палочки:</strong>
+                                    <ul>
+                                        <li><strong>Corynebacterium spp.</strong> — участвует в образовании запаха кожи</li>
+                                        <li><strong>Cutibacterium (Propionibacterium) acnes</strong> — в сальных железах, связано с акне</li>
+                                        <li><strong>Bacillus spp.</strong> — формируют споры, чаще транзиторные</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="microbiota-subcategory">
+                                    <strong>Грамотрицательные бактерии (в меньших количествах):</strong>
+                                    <ul>
+                                        <li><strong>Acinetobacter spp.</strong></li>
+                                        <li><strong>Pseudomonas spp.</strong> — чаще встречаются во влажных зонах</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="microbiota-category">
+                                <h5>Грибы</h5>
+                                <ul>
+                                    <li><strong>Malassezia spp.</strong> — липофильные дрожжи, встречаются на волосистой части головы и в жирных областях</li>
+                                    <li><strong>Candida spp.</strong> — редко, при ослабленном иммунитете</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="microbiota-section">
+                            <h4>🧬 Различия по зонам кожи</h4>
+                            <ul>
+                                <li><strong>Жирные области</strong> (лицо, спина): Cutibacterium acnes, Malassezia spp.</li>
+                                <li><strong>Сухие области</strong> (предплечья): Staphylococcus epidermidis, Micrococcus spp.</li>
+                                <li><strong>Влажные области</strong> (подмышки, пах): Corynebacterium spp., Staphylococcus spp.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="microbiota-section">
+                            <h4>🛡️ Значение микробиоты кожи</h4>
+                            <ul>
+                                <li>Биологический барьер против патогенов</li>
+                                <li>Стимуляция иммунной системы</li>
+                                <li>Поддержание кислотно-щелочного равновесия кожи</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="antibioticWarning" class="antibiotic-warning hidden">
+                    <h3>⚠️ Почему нельзя принимать антибиотики самостоятельно?</h3>
+                    <p>Если вы находитесь в красной зоне и самостоятельно принимаете слабый антибиотик, вы не уничтожаете бактерии, а «тренируете» их. В результате бактерии превращаются в так называемые <strong>«супербактерии»</strong>, которые становятся устойчивыми к лечению и представляют опасность не только для вас, но и для окружающих — их лечение может оказаться крайне сложным или даже невозможным.</p>
+                    <p class="warning-note">🔴 <strong>Важно:</strong> Обратитесь к врачу для правильного назначения антибиотиков на основе бактериологического посева.</p>
+                </div>
+
+                <div id="guideTable" class="guide-table hidden">
+                    <h3>📋 Справочник: Что делать / Чего нельзя делать</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="do-column">✅ Что нужно делать</th>
+                                    <th class="dont-column">❌ Чего нельзя делать</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>После умывания или душа с использованием местной воды протирать кожу антисептиком</td>
+                                    <td>Оставлять любые повреждения кожи (даже небольшие царапины) открытыми</td>
+                                </tr>
+                                <tr>
+                                    <td>Использовать только бутилированную воду</td>
+                                    <td>Покупать и использовать антибиотиковые мази в местных аптеках без рецепта врача</td>
+                                </tr>
+                                <tr>
+                                    <td>Носить одежду из натуральных тканей (например, хлопок), чтобы кожа «дышала»</td>
+                                    <td>Делать татуировки или пирсинг в чужой стране</td>
+                                </tr>
+                                <tr>
+                                    <td>Регулярно соблюдать личную гигиену и обрабатывать кожу при повышенном потоотделении</td>
+                                    <td>Самостоятельно принимать антибиотики «для профилактики»</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- AI Predictive Analytics - Photo Analysis -->
+                <div id="aiPhotoAnalysis" class="ai-section hidden">
+                    <h3>🤖 AI-Анализ симптомов (Predictive Analytics)</h3>
+                    <p class="ai-intro">Если у вас появились признаки раздражения или инфекции (зуд, покраснение), загрузите фото для предварительной оценки.</p>
+                    
+                    <div class="photo-upload-container">
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="photoInput" accept="image/*" capture="environment" style="display: none;">
+                            <div class="upload-content">
+                                <div class="upload-icon">📷</div>
+                                <p>Нажмите, чтобы загрузить фото</p>
+                                <p class="upload-hint">Сделайте фото области с симптомами (зуд, покраснение)</p>
+                            </div>
+                        </div>
+                        
+                        <div id="photoPreview" class="photo-preview hidden">
+                            <img id="previewImage" src="" alt="Предпросмотр">
+                            <button id="removePhoto" class="btn-remove">✕ Удалить фото</button>
+                        </div>
+                        
+                        <button id="analyzePhoto" class="btn-analyze hidden">🔍 Анализировать фото</button>
+                    </div>
+                    
+                    <div id="analysisResult" class="analysis-result hidden">
+                        <div class="result-header">
+                            <h4>📊 Результаты AI-анализа</h4>
+                        </div>
+                        <div id="analysisContent" class="analysis-content"></div>
+                    </div>
+                </div>
+
+                <!-- Smart Antiseptic Guide -->
+                <div id="smartAntisepticGuide" class="ai-section">
+                    <h3>🧴 Умный гид по антисептикам</h3>
+                    <p class="ai-intro">Получите персональные рекомендации по использованию антисептика на основе типа вашей кожи.</p>
+                    
+                    <div class="skin-type-form">
+                        <label for="skinType">Определите тип вашей кожи:</label>
+                        <select id="skinType" class="skin-type-select">
+                            <option value="">-- Выберите тип кожи --</option>
+                            <option value="dry">Сухая кожа</option>
+                            <option value="oily">Жирная кожа</option>
+                            <option value="combination">Комбинированная кожа</option>
+                            <option value="sensitive">Чувствительная кожа</option>
+                            <option value="normal">Нормальная кожа</option>
+                        </select>
+                        <button id="getAntisepticAdvice" class="btn-advice">Получить рекомендации</button>
+                    </div>
+                    
+                    <div id="antisepticAdvice" class="antiseptic-advice hidden">
+                        <div class="advice-header">
+                            <h4>💡 Персональные рекомендации</h4>
+                        </div>
+                        <div id="adviceContent" class="advice-content"></div>
+                    </div>
+                </div>
+
+                <div id="durationBlock" class="duration-block hidden">
+                    <h3>Уточните срок пребывания</h3>
+                    <div class="duration-options">
+                        <button class="duration-btn" data-duration="short">4-6 месяцев</button>
+                        <button class="duration-btn" data-duration="long">Более 6 месяцев</button>
+                    </div>
+                </div>
+
+                <button id="resetBtn" class="btn-secondary">Новая проверка</button>
+            </div>
+
+            <div class="location-status">
+                <p id="locationStatus">Геолокация: <span id="locationText">Не отслеживается</span></p>
+                <button id="toggleLocation" class="btn-location">Включить отслеживание</button>
+            </div>
+
+            <div class="doctor-section">
+                <h3>👨‍⚕️ Режим врача - Проверка цифрового следа</h3>
+                <div class="doctor-check-form">
+                    <input type="text" id="doctorCheckNumber" placeholder="Введите ИИН пациента" class="doctor-input">
+                    <button id="checkPatientBtn" class="btn-doctor">Проверить пациента</button>
+                </div>
+                <div id="doctorWarning" class="doctor-warning hidden"></div>
+            </div>
+        </main>
+
+        <div id="notification" class="notification hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
